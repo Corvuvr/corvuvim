@@ -98,11 +98,11 @@ return {
         "nvim-treesitter/nvim-treesitter",
         -- Call TSInstall python if you need syntax highlighting
         config = function() 
-            require ('nvim-treesitter.config').setup {
-                highlight = {
-                    enable = true,
-                }
-            }
+            -- require ('nvim-treesitter.config').setup {
+            --     highlight = {
+            --         enable = true,
+            --     }
+            -- }
         end,
     },
     {
