@@ -4,9 +4,14 @@ PALETTE.RED    = "#FF0000"
 PALETTE.CHERRY = "#99110F"
 PALETTE.SAND   = "#E3C46F"
 PALETTE.GOLD   = "#F7E277"
-PALETTE.BROWN  = "#332215"
+PALETTE.BROWN  = "#140d09"
 PALETTE.WHITE  = "#FFFFFF"
 PALETTE.BLACK  = "#000000"
+
+-- if os.getenv("SSH_CONNECTION") or os.getenv("SSH_TTY") then
+if os.getenv("NVIM_BROWN") then
+    PALETTE.BROWN  = "#000000"
+end
 
 function PALETTE.setup()
     
@@ -47,38 +52,40 @@ function PALETTE.setup()
     vim.api.nvim_set_hl(0, "String",                { fg = PALETTE.GOLD,  italic=true })
     vim.api.nvim_set_hl(0, "PreProc",               { fg = PALETTE.GOLD,  italic=true })
 
-    vim.api.nvim_set_hl(0, "NormalFloat", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticDeprecated", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticError", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticFloatingError", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticFloatingInfo", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticFloatingOk", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticFloatingWarn", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticHint", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticInfo", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticOk", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticSignError", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticSignHint", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticSignInfo", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticSignOk", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticSignWarn", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticUnderlineError", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticUnderlineHint", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticUnderlineInfo", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticUnderlineOk", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticUnderlineWarn", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticUnnecessary", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticVirtualLinesError", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticVirtualLinesHint", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticVirtualLinesInfo", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticVirtualLinesOk", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticVirtualLinesWarn", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextError", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextHint", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextInfo", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextOk", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextWarn", { bg = PALETTE.BLACK})
-    vim.api.nvim_set_hl(0, "DiagnosticWarn", { bg = PALETTE.BLACK})
+    vim.api.nvim_set_hl(0, "NormalFloat", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticDeprecated", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticError", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticFloatingError", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticFloatingInfo", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticFloatingOk", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticFloatingWarn", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticHint", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticInfo", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticOk", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticSignError", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticSignHint", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticSignInfo", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticSignOk", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticSignWarn", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticUnderlineError", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticUnderlineHint", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticUnderlineInfo", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticUnderlineOk", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticUnderlineWarn", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticUnnecessary", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualLinesError", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualLinesHint", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualLinesInfo", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualLinesOk", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualLinesWarn", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextError", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextHint", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextInfo", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextOk", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextWarn", { bg = PALETTE.BROWN})
+    vim.api.nvim_set_hl(0, "DiagnosticWarn", { bg = PALETTE.BROWN})
+
+
 
     vim.lsp.handlers['textDocument/hover'] = vim.lsp.with(vim.lsp.handlers.hover, { border = 'rounded' })
     vim.lsp.handlers['textDocument/signatureHelp'] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = 'rounded' })

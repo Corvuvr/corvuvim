@@ -137,8 +137,8 @@ return {
 
             local PALETTE = require("colorscheme")
             
-            vim.api.nvim_set_hl(0, "CmpNormal", { fg = PALETTE.GOLD, bg = PALETTE.BLACK })
-            vim.api.nvim_set_hl(0, "CmpBorder", { fg = PALETTE.GOLD, bg = PALETTE.BLACK })
+            vim.api.nvim_set_hl(0, "CmpNormal", { fg = PALETTE.GOLD, bg = PALETTE.BROWN })
+            vim.api.nvim_set_hl(0, "CmpBorder", { fg = PALETTE.GOLD, bg = PALETTE.BROWN })
             vim.api.nvim_set_hl(0, "CmpLine",   { fg = PALETTE.GOLD, bg = PALETTE.CHERRY })
 
         end,
