@@ -4,6 +4,8 @@ vim.cmd("set expandtab")
 vim.cmd("set tabstop=4")
 vim.cmd("set softtabstop=4")
 vim.cmd("set shiftwidth=4")
+vim.opt.termguicolors = true
+vim.opt.fixendofline = true
 
 -- It seems like unnamed(+) registers preserve blockwise metadata more strictly than internal registers,
 -- meaning that pasting over in VISUAL-BLOCK mode keep shape of the initially yanked block.
@@ -18,12 +20,26 @@ vim.cmd("set shiftwidth=4")
 -- When vim.opt.clipboard is not specified, "" register is used by default (:h 'clipboard').
 --
 vim.opt.clipboard = { 
-    "unnamed",    -- Use "*" register for all YANK, DELETE, CHANGE and PUT operations.
+    "unnamed",     -- Use "*" register for all YANK, DELETE, CHANGE and PUT operations.
 
-    "unnamedplus" -- Use "+" register for all YANK, DELETE, CHANGE and PUT operations. 
-                  -- When "unnamed" is also included, YANK and DELETE operations (but not PUT)
-			      -- will additionally copy the text into register "*"
+    "unnamedplus", -- Use "+" register for all YANK, DELETE, CHANGE and PUT operations. 
+                   -- When "unnamed" is also included, YANK and DELETE operations (but not PUT)
+			       -- will additionally copy the text into register "*"
 } 
+
+vim.g.clipboard = {
+    name = 'OSC 52',
+    copy = {
+        ['+'] = require('vim.ui.clipboard.osc52').copy('+'),
+        ['*'] = require('vim.ui.clipboard.osc52').copy('*'),
+    },
+    paste = {
+        ['+'] = require('vim.ui.clipboard.osc52').paste('+'),
+        ['*'] = require('vim.ui.clipboard.osc52').paste('*'),
+    },
+}
+
+
 -- On Windows and Mac OS X, "+" and "*" are pointing to the same thing.
 -- On Linux:
 --    The "*" register automatically captures any text highlighted with mouse. Paste with <MMB> or <Shift-Insert>.
@@ -31,7 +47,6 @@ vim.opt.clipboard = {
 
 -- Mapleader is set up before plugins section since their mappings will depend on it.
 vim.g.mapleader = " " 
-
 
 -- PLUGINS
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim" -- ~/.local/share/nvim/lazy
