@@ -58,6 +58,10 @@ return {
         config = require("configs.dashboard"),
         dependencies = { {'nvim-tree/nvim-web-devicons'}}
     },
+    {
+        "kmontocam/nvim-conda",
+        dependencies = { "nvim-lua/plenary.nvim" },
+    },
 
     -- Refactoring
     {
