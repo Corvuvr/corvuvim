@@ -1,4 +1,8 @@
 {
+    "typescript.suggest.autoImports": false,
+    "typescript.suggest.includeCompletionsForImportStatements": false,
+    "javascript.suggest.autoImports": false,
+    "javascript.suggest.includeCompletionsForImportStatements": false,
     "suggest.autoTrigger": "none",
     "inlayHint.enable": false,
     "suggest.noselect": true,
