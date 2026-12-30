@@ -145,7 +145,6 @@ return {
             cmp.setup({
                 window = {
                     completion = { 
-                        side = "left",
                         border = "rounded",
                         winhighlight = "Normal:CmpNormal,FloatBorder:CmpBorder,CursorLine:CmpLine",
                     },
@@ -243,5 +242,4 @@ return {
             ensure_installed = { "codelldb" },
         },
     },
-
 }
