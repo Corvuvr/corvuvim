@@ -4,9 +4,13 @@ vim.diagnostic.config({
   signs = true,
   underline = true,
   update_in_insert = false,
-  float = { border = "rounded", source = "always" },
+  float = {
+      border = "rounded",
+      anchor = "NW",
+      source = "always" 
+  },
 })
 
 -- Show diagnostics in a hover float on CursorHold
-vim.o.updatetime = 250
-vim.cmd([[autocmd CursorHold,CursorHoldI * lua vim.diagnostic.open_float(nil, { focus = false })]])
+-- vim.o.updatetime = 250
+-- vim.cmd([[autocmd CursorHold,CursorHoldI * lua vim.diagnostic.open_float(nil, { focus = false })]])
