@@ -18,6 +18,10 @@ return {
     },
     {
         "nvim-lualine/lualine.nvim", 
+        dependencies = {
+            "nvim-tree/nvim-web-devicons",
+            "Isrothy/lualine-diagnostic-message",  -- Add it to dependencies
+        },
         config = require("configs.lualine")
     },
     {
